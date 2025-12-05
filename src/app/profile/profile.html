@@ -1,0 +1,243 @@
+<div class="container my-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-8">
+      <div class="card shadow-sm">
+        <div class="card-body p-4">
+          
+          <h2 class="card-title mb-2">Profil Ayarları</h2>
+          <p class="text-muted mb-4">Hesap bilgilerini güncelle, güvenliğini koru.</p>
+          
+          <hr class="my-4">
+          
+          
+          <h5 class="mb-2">Hesap Ayarları</h5>
+          <p class="text-muted small mb-4">Hesabına ait temel bilgileri yönet.</p>
+          
+          <form>
+            
+            <div class="mb-3">
+              <label for="email" class="form-label">Email</label>
+              <input 
+                type="email" 
+                class="form-control" 
+                id="email" 
+                value="isim.soyisim@sirket.io"
+                readonly
+              >
+            </div>
+            
+           
+            <div class="row">
+              <div class="col-6 mb-3">
+                <label for="firstName" class="form-label">Ad</label>
+                <input 
+                  type="text" 
+                  class="form-control" 
+                  id="firstName" 
+                  placeholder="Ad"
+                >
+              </div>
+              <div class="col-6 mb-3">
+                <label for="lastName" class="form-label">Soyad</label>
+                <input 
+                  type="text" 
+                  class="form-control" 
+                  id="lastName" 
+                  placeholder="Soyad"
+                >
+              </div>
+            </div>
+            
+            
+            <div class="mb-3">
+              <label for="birthDate" class="form-label">Doğum Tarihi</label>
+              <div class="input-group">
+                <input 
+                  type="date" 
+                  class="form-control" 
+                  id="birthDate" 
+                  [(ngModel)]="birthDate"
+                  name="birthDate"
+                >
+                <span class="input-group-text" (click)="openDatePicker()">
+                  <i class="bi bi-calendar"></i>
+                </span>
+              </div>
+            </div>
+            
+            
+            <div class="mb-4">
+              <label for="language" class="form-label">Platform Dili</label>
+              <select class="form-select" id="language">
+                <option value="tr" selected>Türkçe</option>
+                <option value="en">English</option>
+                <option value="de">Deutsch</option>
+              </select>
+            </div>
+            
+           
+            <div class="d-flex justify-content-end">
+              <button type="submit" class="btn btn-primary px-4">
+                Değişiklikleri Kaydet
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+      
+      
+      <div class="card shadow-sm mt-4">
+        <div class="card-body p-4">
+          <h2 class="card-title mb-2">Şifre Ayarları</h2>
+          <p class="text-muted mb-4">Kişisel verilerini korumak için güçlü bir şifre oluştur.</p>
+          
+          <form (ngSubmit)="onPasswordSubmit($event)">
+            
+            <div class="mb-3">
+              <label for="currentPassword" class="form-label">Mevcut Şifre</label>
+              <div class="input-group">
+                <input 
+                  [type]="showCurrentPassword ? 'text' : 'password'"
+                  class="form-control" 
+                  id="currentPassword" 
+                  placeholder="Mevcut şifre"
+                  [(ngModel)]="currentPassword"
+                  name="currentPassword"
+                >
+                <button 
+                  class="btn btn-outline-secondary" 
+                  type="button"
+                  (click)="toggleCurrentPassword()"
+                >
+                  <i [class]="showCurrentPassword ? 'bi bi-eye-slash' : 'bi bi-eye'"></i>
+                </button>
+              </div>
+            </div>
+            
+            
+            <div class="mb-3">
+              <label for="newPassword" class="form-label">Yeni Şifre</label>
+              <div class="input-group">
+                <input 
+                  [type]="showNewPassword ? 'text' : 'password'"
+                  class="form-control" 
+                  id="newPassword" 
+                  placeholder="Şifre girin"
+                  [(ngModel)]="newPassword"
+                  name="newPassword"
+                  (input)="checkPasswordRequirements()"
+                >
+                <button 
+                  class="btn btn-outline-secondary" 
+                  type="button"
+                  (click)="toggleNewPassword()"
+                >
+                  <i [class]="showNewPassword ? 'bi bi-eye-slash' : 'bi bi-eye'"></i>
+                </button>
+              </div>
+              
+             
+              <div class="password-requirements mt-2">
+                <div class="requirement" [class.valid]="requirements.minLength">
+                  <span class="requirement-dot"></span>
+                  <span>Minimum 8 karakter</span>
+                </div>
+                <div class="requirement" [class.valid]="requirements.specialChar">
+                  <span class="requirement-dot"></span>
+                  <span>Minimum 1 özel karakter (%,&.)</span>
+                </div>
+                <div class="requirement" [class.valid]="requirements.uppercase">
+                  <span class="requirement-dot"></span>
+                  <span>Minimum bir büyük harf</span>
+                </div>
+              </div>
+            </div>
+            
+            
+            <div class="mb-4">
+              <label for="confirmPassword" class="form-label">Yeni Şifre Tekrar</label>
+              <div class="input-group">
+                <input 
+                  [type]="showConfirmPassword ? 'text' : 'password'"
+                  class="form-control" 
+                  id="confirmPassword" 
+                  placeholder="Şifre tekrar girin"
+                  [(ngModel)]="confirmPassword"
+                  name="confirmPassword"
+                >
+                <button 
+                  class="btn btn-outline-secondary" 
+                  type="button"
+                  (click)="toggleConfirmPassword()"
+                >
+                  <i [class]="showConfirmPassword ? 'bi bi-eye-slash' : 'bi bi-eye'"></i>
+                </button>
+              </div>
+            </div>
+            
+           
+            <div class="d-flex justify-content-end">
+              <button type="submit" class="btn btn-primary px-4">
+                Değişiklikleri Kaydet
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<div class="modal fade" id="successModal" tabindex="-1" aria-labelledby="successModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-body text-center p-4">
+        <div class="mb-3">
+          <i class="bi bi-check-circle-fill text-success" style="font-size: 3rem;"></i>
+        </div>
+        <h5 class="modal-title mb-2">Şifre Güncellendi</h5>
+        <p class="text-muted mb-0">Şifreniz başarıyla güncellendi.</p>
+      </div>
+      <div class="modal-footer justify-content-center border-0 pb-4">
+        <button type="button" class="btn btn-primary px-4" data-bs-dismiss="modal" (click)="closeAllModals()">Tamam</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<div class="modal fade" id="warningModal" tabindex="-1" aria-labelledby="warningModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-body text-center p-4">
+        <div class="mb-3">
+          <i class="bi bi-exclamation-triangle-fill text-warning" style="font-size: 3rem;"></i>
+        </div>
+        <h5 class="modal-title mb-2">Uyarı</h5>
+        <p class="text-muted mb-0">Aynı şifre kullanılamaz. Lütfen farklı bir şifre girin.</p>
+      </div>
+      <div class="modal-footer justify-content-center border-0 pb-4">
+        <button type="button" class="btn btn-warning px-4" data-bs-dismiss="modal">Tamam</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<div class="modal fade" id="errorModal" tabindex="-1" aria-labelledby="errorModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-body text-center p-4">
+        <div class="mb-3">
+          <i class="bi bi-x-circle-fill text-danger" style="font-size: 3rem;"></i>
+        </div>
+        <h5 class="modal-title mb-2">Şifre Güncellenemedi</h5>
+        <p class="text-muted mb-0">Lütfen tüm şifre gereksinimlerini karşılayın.</p>
+      </div>
+      <div class="modal-footer justify-content-center border-0 pb-4">
+        <button type="button" class="btn btn-danger px-4" data-bs-dismiss="modal">Tamam</button>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,96 @@
+.navbar {
+  padding: 1rem 0;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.brand-btn {
+  font-weight: 500;
+  font-size: 0.95rem;
+  //background-color: #0d6efd;
+  border: none;
+  
+  &:hover {
+    background-color: #0b5ed7;
+  }
+}
+
+.navbar-nav {
+  .nav-link {
+    color: #333;
+    font-weight: 400;
+    padding: 0.5rem 1rem;
+    transition: color 0.2s ease;
+    
+    &:hover {
+      color: #0d6efd;
+    }
+    
+    &.dropdown-toggle {
+      &::after {
+        margin-left: 0.5rem;
+        vertical-align: 0.15em;
+      }
+    }
+  }
+}
+
+.profile-btn {
+  font-weight: 500;
+  font-size: 0.95rem;
+  background-color: #0dcaf0;
+  border: none;
+  color: #000;
+  
+  &:hover {
+    background-color: #31d2f2;
+    color: #000;
+  }
+}
+
+.notification-btn {
+  color: #333;
+  text-decoration: none;
+  
+  &:hover {
+    color: #0d6efd;
+  }
+  
+  &:focus {
+    box-shadow: none;
+  }
+}
+
+.user-profile {
+  .user-avatar {
+    display: flex;
+    align-items: center;
+  }
+  
+  .user-info {
+    .user-name {
+      font-weight: 500;
+      font-size: 0.95rem;
+      color: #333;
+      line-height: 1.2;
+    }
+    
+    .user-company {
+      font-size: 0.8rem;
+      color: #666;
+      line-height: 1.2;
+    }
+  }
+}
+
+
+@media (max-width: 992px) {
+  .navbar-nav {
+    flex-direction: column;
+    margin-top: 1rem;
+  }
+  
+  .user-profile {
+    margin-top: 1rem;
+  }
+}
+
